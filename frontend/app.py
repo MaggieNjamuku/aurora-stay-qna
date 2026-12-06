@@ -7,7 +7,7 @@ import requests
 # Configuration
 # ---------------------------------------------------------
 
-BACKEND_URL = "http://localhost:7860"
+BACKEND_URL = "http://localhost:5000"
 
 
 # ---------------------------------------------------------

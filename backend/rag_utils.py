@@ -16,7 +16,7 @@ def retrieve(query: str, k: int = 2,vectorstore=None) -> list[str]:
 def generate(query, retrieved_chunks,model) -> str:
 
     prompt = f"""
-    You are an AI assistant answering questions about medical insurance policies.
+    You are an AI assistant answering questions about AuroraStay hotel policies.
 
     User Query:
     {query}
@@ -43,6 +43,7 @@ def generate(query, retrieved_chunks,model) -> str:
 
     return model.invoke(prompt)
 
+
 # Define the full RAG pipeline combining retrieval and generation
 def rag(
     query: str,
@@ -59,14 +60,17 @@ def rag(
         temperature=temperature,
         top_p=top_p,
         max_tokens=max_tokens,
-        openai_api_key=os.getenv('OPENAI_API_KEY'),
-        openai_api_base=os.getenv('OPENAI_API_BASE')
+        api_key=os.getenv("OPENAI_API_KEY")
     )
 
     # Retrieve relevant chunks
-    retrieved_chunks = retrieve(query=query, k=k,vectorstore=vectorstore)
+    retrieved_chunks = retrieve(
+        query=query,
+        k=k,
+        vectorstore=vectorstore
+    )
 
-    # Generate answer using retrieved chunks
+    # Generate answer using retrieved context
     answer = generate(
         query=query,
         retrieved_chunks=retrieved_chunks,
